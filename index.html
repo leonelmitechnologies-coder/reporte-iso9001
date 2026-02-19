@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Trabajo — Documentación ISO 9001:2015 | Mi Technologies Inc</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1a1a2e;
+    --accent: #0f3460;
+    --highlight: #e94560;
+    --surface: #f8f9fa;
+    --border: #e2e8f0;
+    --text: #2d3748;
+    --text-light: #718096;
+    --white: #ffffff;
+    --success: #38a169;
+    --warning: #d69e2e;
+    --info: #3182ce;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(233,69,96,0.08) 0%, transparent 70%);
+  }
+  .cover-badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .cover h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .cover h1 span { color: var(--highlight); }
+  .cover .subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    opacity: 0.85;
+    margin-bottom: 48px;
+    max-width: 600px;
+    position: relative;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 48px;
+    font-size: 13px;
+    opacity: 0.7;
+    position: relative;
+  }
+  .cover-meta div { text-align: center; }
+  .cover-meta strong { display: block; font-size: 15px; opacity: 1; margin-bottom: 2px; }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .page-break {
+    page-break-before: always;
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+    padding-top: 80px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+    margin-top: 40px;
+  }
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    margin-top: 24px;
+  }
+  .section-lead {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    max-width: 720px;
+  }
+  p { margin-bottom: 16px; }
+
+  /* ── KPI CARDS ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 32px 0 48px;
+  }
+  .kpi {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .kpi:hover { transform: translateY(-2px); }
+  .kpi-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-value.accent { color: var(--highlight); }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 24px 0 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead { background: var(--primary); color: var(--white); }
+  th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(15,52,96,0.03); }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .badge-it { background: #ebf5fb; color: #2471a3; }
+  .badge-pr { background: #fef9e7; color: #b7950b; }
+  .badge-ei { background: #eafaf1; color: #1e8449; }
+  .badge-pc { background: #f4ecf7; color: #7d3c98; }
+  .badge-ast { background: #fdedec; color: #c0392b; }
+
+  /* ── GANTT ── */
+  .gantt-section { margin: 40px 0; }
+  .gantt-dept-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary);
+  }
+  .gantt-dept-header h4 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--primary);
+  }
+  .gantt-dept-header .dept-count {
+    background: var(--primary);
+    color: var(--white);
+    padding: 2px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .gantt-container {
+    position: relative;
+    overflow-x: auto;
+    margin-bottom: 48px;
+  }
+  .gantt-timeline {
+    display: flex;
+    font-size: 10px;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    min-width: 900px;
+    padding-left: 0;
+  }
+  .gantt-timeline .month-label {
+    text-align: center;
+    border-left: 1px solid var(--border);
+    padding: 4px 0;
+  }
+  .gantt-row {
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    min-width: 900px;
+    position: relative;
+  }
+  .gantt-row:nth-child(even) { background: rgba(0,0,0,0.015); }
+  .gantt-bar {
+    position: absolute;
+    height: 18px;
+    border-radius: 4px;
+    top: 4px;
+    min-width: 6px;
+  }
+  .gantt-bar-it { background: linear-gradient(90deg, #2471a3, #5dade2); }
+  .gantt-bar-pr { background: linear-gradient(90deg, #b7950b, #f4d03f); }
+  .gantt-bar-ei { background: linear-gradient(90deg, #1e8449, #58d68d); }
+  .gantt-bar-pc { background: linear-gradient(90deg, #7d3c98, #bb8fce); }
+  .gantt-bar-ast { background: linear-gradient(90deg, #c0392b, #ec7063); }
+
+  /* ── TIMELINE VISUAL ── */
+  .timeline-visual {
+    position: relative;
+    padding: 20px 0 20px 40px;
+    margin: 32px 0;
+  }
+  .timeline-visual::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding-left: 28px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-item .tl-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--highlight);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tl-item .tl-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 2px 0;
+  }
+  .tl-item .tl-desc {
+    font-size: 13px;
+    color: var(--text-light);
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: linear-gradient(135deg, #fff5f5, #fef2f2);
+    border-left: 4px solid var(--highlight);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .callout-info {
+    background: linear-gradient(135deg, #eff6ff, #ebf5fb);
+    border-left-color: var(--info);
+  }
+  .callout-success {
+    background: linear-gradient(135deg, #f0fdf4, #eafaf1);
+    border-left-color: var(--success);
+  }
+  .callout h4 {
+    margin-top: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .callout p { margin-bottom: 8px; font-size: 14px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ── DONUT CHART ── */
+  .chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin: 32px 0;
+  }
+  .chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .legend-label { font-size: 14px; flex: 1; }
+  .legend-count {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* ── PROGRESS BARS ── */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .progress-label {
+    width: 140px;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .progress-track {
+    flex: 1;
+    height: 24px;
+    background: var(--surface);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+  }
+  .progress-count {
+    width: 40px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* ── SCENARIO TABLE ── */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 32px 0;
+  }
+  .scenario-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .scenario-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .scenario-card.recommended {
+    border-color: var(--highlight);
+    background: linear-gradient(to bottom, #fff5f5, var(--white));
+  }
+  .scenario-card .sc-icon { font-size: 32px; margin-bottom: 12px; }
+  .scenario-card .sc-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .scenario-card .sc-time {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--highlight);
+    margin: 8px 0;
+  }
+  .scenario-card .sc-detail {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+  .scenario-card .sc-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--highlight);
+    color: white;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 80px;
+  }
+
+  /* ── DEPT DETAIL CARDS ── */
+  .dept-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .dept-card-header {
+    background: var(--surface);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .dept-card-header h4 { margin: 0; font-size: 16px; }
+  .dept-card-header .dept-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text-light);
+  }
+  .dept-card-body { padding: 0; }
+  .dept-card-body table { margin: 0; font-size: 13px; }
+  .dept-card-body th { padding: 10px 16px; font-size: 11px; }
+  .dept-card-body td { padding: 10px 16px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .page { padding: 40px 20px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-row { grid-template-columns: 1fr; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .cover-meta { flex-direction: column; gap: 16px; }
+  }
+
+  @media print {
+    .cover { min-height: auto; padding: 60px 40px; }
+    .page { padding: 40px 20px; }
+    .page-break { page-break-before: always; margin-top: 0; padding-top: 40px; border: none; }
+    .kpi:hover, .scenario-card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PORTADA                                                 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-badge">Documento Confidencial</div>
+  <h1>Plan de Trabajo<br><span>Documentación ISO 9001:2015</span></h1>
+  <p class="subtitle">Propuesta de implementación integral del Sistema de Gestión de Calidad para las operaciones de la planta Monterrey.</p>
+  <div class="cover-meta">
+    <div><strong>Mi Technologies Inc</strong>Planta Monterrey</div>
+    <div><strong>Leonel Omar Hernandez</strong>Responsable del Proyecto</div>
+    <div><strong>Febrero 2026</strong>Fecha de Emisión</div>
+    <div><strong>REV. 01</strong>Versión</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- RESUMEN EJECUTIVO                                       -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <h2>1. Resumen Ejecutivo</h2>
+  <p class="section-lead">Síntesis del alcance, los indicadores clave y la dimensión del proyecto de documentación para el Sistema de Gestión de Calidad.</p>
+
+  <p>El presente documento establece el <strong>plan de trabajo integral</strong> para la elaboración de la documentación requerida bajo la norma <strong>ISO 9001:2015</strong> en las instalaciones de <strong>Mi Technologies Inc</strong>, planta Monterrey. El proyecto contempla la creación de <strong>111 documentos técnicos</strong> distribuidos en <strong>9 departamentos operativos</strong>, abarcando desde la recepción de materiales (<em>Incoming</em>) hasta el despacho de producto terminado (<em>Shipping</em>).</p>
+
+  <p>La ejecución del plan está asignada en su totalidad a un <strong>único recurso especializado</strong>, el Ing. Leonel Omar Hernandez, quien se encargará del levantamiento, redacción, revisión y formalización de cada uno de los entregables documentales. La fecha de inicio del proyecto es el <strong>23 de febrero de 2026</strong>, con una fecha estimada de cierre el <strong>30 de agosto de 2026</strong>, para una duración total de <strong>189 días calendario</strong> (~27 semanas).</p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-value">111</div>
+      <div class="kpi-label">Documentos Totales</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value">9</div>
+      <div class="kpi-label">Departamentos</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value accent">189</div>
+      <div class="kpi-label">Días Calendario</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value">27</div>
+      <div class="kpi-label">Semanas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value">5</div>
+      <div class="kpi-label">Tipos de Documento</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value accent">1</div>
+      <div class="kpi-label">Recurso Asignado</div>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <h4>Nota Importante sobre la Asignación de Recursos</h4>
+    <p>Este plan de trabajo ha sido dimensionado bajo el supuesto de que <strong>un solo colaborador</strong> ejecutará la totalidad de los entregables. La carga de trabajo resultante implica una dedicación continua e intensiva durante aproximadamente <strong>7 meses</strong>. En la sección 6 de este documento se presentan escenarios alternativos que demuestran cómo la incorporación de recursos adicionales podría <strong>reducir significativamente los plazos de entrega</strong>, mitigando riesgos de fatiga, cuellos de botella y dependencias de persona clave.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- ALCANCE Y MARCO NORMATIVO                              -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>2. Alcance y Marco Normativo</h2>
+  <p class="section-lead">Definición del alcance documental y su alineación con los requisitos de la norma ISO 9001:2015.</p>
+
+  <h3>2.1 Marco Normativo</h3>
+  <p>La norma <strong>ISO 9001:2015</strong> establece los requisitos para un Sistema de Gestión de Calidad (SGC) orientado a la mejora continua, la satisfacción del cliente y la gestión basada en procesos y riesgos. En su cláusula 7.5, la norma exige que la organización mantenga <strong>información documentada</strong> que soporte la operación eficaz de sus procesos, incluyendo:</p>
+  <ul style="margin: 16px 0 16px 24px;">
+    <li><strong>Instrucciones de Trabajo (IT)</strong> — Procedimientos operativos detallados que describen el <em>cómo</em> de cada actividad crítica.</li>
+    <li><strong>Estándares de Inspección (EI)</strong> — Criterios de aceptación y rechazo para la verificación de productos y procesos.</li>
+    <li><strong>Planes de Reacción (PR)</strong> — Protocolos de respuesta ante desviaciones o no conformidades detectadas.</li>
+    <li><strong>Planes de Control (PC)</strong> — Matrices de control integral que definen puntos de inspección, frecuencias y responsables por proceso.</li>
+    <li><strong>Análisis de Riesgos (AST)</strong> — Evaluaciones de riesgo alineadas a la cláusula 6.1 de la norma, identificando amenazas y oportunidades por área.</li>
+  </ul>
+
+  <h3>2.2 Distribución Documental por Tipo</h3>
+  <div class="chart-row">
+    <div>
+      <svg viewBox="0 0 200 200" style="max-width:260px;">
+        <!-- Donut chart: IT=39, PR=26, EI=25, PC=9, AST=12. Total=111 -->
+        <!-- IT: 39/111 = 35.1% -> 126.5° -->
+        <!-- PR: 26/111 = 23.4% -> 84.3° -->
+        <!-- EI: 25/111 = 22.5% -> 81.1° -->
+        <!-- PC: 9/111 = 8.1% -> 29.2° -->
+        <!-- AST: 12/111 = 10.8% -> 38.9° -->
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2471a3" stroke-width="32"
+          stroke-dasharray="175.9 326.7" stroke-dashoffset="-0" />
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#b7950b" stroke-width="32"
+          stroke-dasharray="117.7 384.9" stroke-dashoffset="-175.9" />
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#1e8449" stroke-width="32"
+          stroke-dasharray="113.1 389.5" stroke-dashoffset="-293.6" />
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#7d3c98" stroke-width="32"
+          stroke-dasharray="40.7 461.9" stroke-dashoffset="-406.7" />
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#c0392b" stroke-width="32"
+          stroke-dasharray="54.3 448.3" stroke-dashoffset="-447.4" />
+        <circle cx="100" cy="100" r="60" fill="white" />
+        <text x="100" y="95" text-anchor="middle" font-size="28" font-weight="700" fill="#1a1a2e">111</text>
+        <text x="100" y="115" text-anchor="middle" font-size="10" fill="#718096" font-weight="500">DOCUMENTOS</text>
+      </svg>
+    </div>
+    <div class="chart-legend">
+      <div class="legend-item">
+        <div class="legend-color" style="background:#2471a3;"></div>
+        <span class="legend-label">Instrucciones de Trabajo (IT)</span>
+        <span class="legend-count">39</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:#b7950b;"></div>
+        <span class="legend-label">Planes de Reacción (PR)</span>
+        <span class="legend-count">26</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:#1e8449;"></div>
+        <span class="legend-label">Estándares de Inspección (EI)</span>
+        <span class="legend-count">25</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:#c0392b;"></div>
+        <span class="legend-label">Análisis de Riesgos (AST)</span>
+        <span class="legend-count">12</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:#7d3c98;"></div>
+        <span class="legend-label">Planes de Control (PC)</span>
+        <span class="legend-count">9</span>
+      </div>
+    </div>
+  </div>
+
+  <p>Las <strong>Instrucciones de Trabajo</strong> representan el 35% del total documental, lo cual es consistente con la naturaleza operativa de la planta, donde cada subproceso requiere un procedimiento estandarizado. Los <strong>Planes de Reacción</strong> y <strong>Estándares de Inspección</strong> conforman el segundo bloque más significativo, garantizando la capacidad de respuesta ante desviaciones y la uniformidad en los criterios de calidad.</p>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- ESTRUCTURA DEPARTAMENTAL                                -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>3. Estructura Departamental y Carga de Trabajo</h2>
+  <p class="section-lead">Desglose por departamento: cantidad de documentos, tipología y periodo de ejecución programado.</p>
+
+  <p>La documentación abarca la totalidad de la cadena de valor operativa de la planta, desde la recepción de materia prima hasta la expedición del producto terminado. A continuación se detalla la distribución por departamento:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Departamento</th>
+          <th>Docs</th>
+          <th>IT</th>
+          <th>PR</th>
+          <th>EI</th>
+          <th>PC</th>
+          <th>AST</th>
+          <th>Periodo</th>
+          <th>Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Incoming</strong></td>
+          <td>6</td>
+          <td>2</td><td>1</td><td>1</td><td>1</td><td>1</td>
+          <td>23 Feb — 06 Mar</td>
+          <td>12 días</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Logística</strong></td>
+          <td>5</td>
+          <td>3</td><td>1</td><td>—</td><td>1</td><td>—</td>
+          <td>07 Mar — 18 Mar</td>
+          <td>12 días</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Sorting</strong></td>
+          <td>9</td>
+          <td>4</td><td>2</td><td>1</td><td>1</td><td>1</td>
+          <td>19 Mar — 04 Abr</td>
+          <td>17 días</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>FFT en Líneas</strong></td>
+          <td>20</td>
+          <td>7</td><td>6</td><td>5</td><td>1</td><td>1</td>
+          <td>04 Abr — 07 May</td>
+          <td>34 días</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>FFT Paletizado</strong></td>
+          <td>9</td>
+          <td>4</td><td>1</td><td>2</td><td>1</td><td>1</td>
+          <td>08 May — 25 May</td>
+          <td>18 días</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>High Value (HV)</strong></td>
+          <td>12</td>
+          <td>4</td><td>3</td><td>3</td><td>1</td><td>1</td>
+          <td>26 May — 15 Jun</td>
+          <td>21 días</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Almacén</strong></td>
+          <td>9</td>
+          <td>4</td><td>2</td><td>1</td><td>1</td><td>1</td>
+          <td>16 Jun — 01 Jul</td>
+          <td>16 días</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Open Cell</strong></td>
+          <td>27</td>
+          <td>7</td><td>7</td><td>7</td><td>1</td><td>5</td>
+          <td>02 Jul — 07 Ago</td>
+          <td>37 días</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>Shipping</strong></td>
+          <td>14</td>
+          <td>4</td><td>3</td><td>5</td><td>1</td><td>1</td>
+          <td>08 Ago — 30 Ago</td>
+          <td>23 días</td>
+        </tr>
+        <tr style="background: var(--surface); font-weight: 600;">
+          <td></td>
+          <td>TOTAL</td>
+          <td>111</td>
+          <td>39</td><td>26</td><td>25</td><td>9</td><td>12</td>
+          <td>23 Feb — 30 Ago</td>
+          <td>189 días</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.1 Carga Relativa por Departamento</h3>
+  <p>La siguiente visualización muestra la proporción de documentos por departamento respecto al total del proyecto:</p>
+
+  <div style="margin: 24px 0 40px;">
+    <div class="progress-row">
+      <span class="progress-label">Open Cell</span>
+      <div class="progress-track"><div class="progress-fill" style="width:24.3%; background: linear-gradient(90deg, #c0392b, #ec7063);">24%</div></div>
+      <span class="progress-count">27</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">FFT en Líneas</span>
+      <div class="progress-track"><div class="progress-fill" style="width:18%; background: linear-gradient(90deg, #2471a3, #5dade2);">18%</div></div>
+      <span class="progress-count">20</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Shipping</span>
+      <div class="progress-track"><div class="progress-fill" style="width:12.6%; background: linear-gradient(90deg, #7d3c98, #bb8fce);">13%</div></div>
+      <span class="progress-count">14</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">High Value</span>
+      <div class="progress-track"><div class="progress-fill" style="width:10.8%; background: linear-gradient(90deg, #1e8449, #58d68d);">11%</div></div>
+      <span class="progress-count">12</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Sorting</span>
+      <div class="progress-track"><div class="progress-fill" style="width:8.1%; background: linear-gradient(90deg, #b7950b, #f4d03f);"></div></div>
+      <span class="progress-count">9</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">FFT Paletizado</span>
+      <div class="progress-track"><div class="progress-fill" style="width:8.1%; background: linear-gradient(90deg, #2471a3, #85c1e9);"></div></div>
+      <span class="progress-count">9</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Almacén</span>
+      <div class="progress-track"><div class="progress-fill" style="width:8.1%; background: linear-gradient(90deg, #c0392b, #f1948a);"></div></div>
+      <span class="progress-count">9</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Incoming</span>
+      <div class="progress-track"><div class="progress-fill" style="width:5.4%; background: linear-gradient(90deg, #1a1a2e, #34495e);"></div></div>
+      <span class="progress-count">6</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Logística</span>
+      <div class="progress-track"><div class="progress-fill" style="width:4.5%; background: linear-gradient(90deg, #0f3460, #5b7fa5);"></div></div>
+      <span class="progress-count">5</span>
+    </div>
+  </div>
+
+  <p>El departamento de <strong>Open Cell</strong> concentra la mayor carga documental con 27 documentos (24.3% del total), lo que refleja la complejidad inherente de sus procesos: recuperación de placas, ensamble DMT, inventario de kits y pantallas, entre otros. Le sigue <strong>FFT en Líneas</strong> con 20 documentos, dado que incluye múltiples estaciones de trabajo secuenciales (desempaque, prueba eléctrica, limpieza, empaque y clasificación).</p>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CRONOGRAMA GENERAL                                      -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>4. Cronograma General del Proyecto</h2>
+  <p class="section-lead">Vista macro de la secuencia de ejecución por departamento a lo largo del horizonte del proyecto.</p>
+
+  <h3>4.1 Línea de Tiempo por Departamento</h3>
+
+  <div class="timeline-visual">
+    <div class="tl-item">
+      <div class="tl-date">23 Feb — 06 Mar 2026</div>
+      <div class="tl-title">Incoming (6 documentos)</div>
+      <div class="tl-desc">Descarga de pallet, colocación de etiquetas, inspección de recepción. Inicio del proyecto.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">07 Mar — 18 Mar 2026</div>
+      <div class="tl-title">Logística (5 documentos)</div>
+      <div class="tl-desc">Reporte de cargas, recepción de unidades, pedido de tractos.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">19 Mar — 04 Abr 2026</div>
+      <div class="tl-title">Sorting (9 documentos)</div>
+      <div class="tl-desc">Clasificación de TV, paletizado PNP/Pankate, cliente SLG.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">04 Abr — 07 May 2026</div>
+      <div class="tl-title">FFT en Líneas (20 documentos)</div>
+      <div class="tl-desc">Recepción, desempaque, prueba eléctrica, limpieza, empaque, clasificación y accesorios. Bloque más extenso de la primera mitad del proyecto.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">08 May — 25 May 2026</div>
+      <div class="tl-title">FFT Paletizado (9 documentos)</div>
+      <div class="tl-desc">Limpieza de cajas, paletizado, liberación y rechazo de calidad.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">26 May — 15 Jun 2026</div>
+      <div class="tl-title">High Value (12 documentos)</div>
+      <div class="tl-desc">Procesos especializados de alto valor: prueba eléctrica, limpieza y empaque bajo estándares diferenciados.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">16 Jun — 01 Jul 2026</div>
+      <div class="tl-title">Almacén (9 documentos)</div>
+      <div class="tl-desc">Recepción de pallet, acomodo, pickeo de unidades, paletizado.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">02 Jul — 07 Ago 2026</div>
+      <div class="tl-title">Open Cell (27 documentos)</div>
+      <div class="tl-desc">Bloque de mayor volumen: Open Cell, DMT, planeación, inventarios, recuperación de placas. Incluye 5 análisis de riesgo independientes.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">08 Ago — 30 Ago 2026</div>
+      <div class="tl-title">Shipping (14 documentos)</div>
+      <div class="tl-desc">Recepción de TV, envío B2B/B2C, estándares de paletizado y empaque. Cierre del proyecto.</div>
+    </div>
+  </div>
+
+  <h3>4.2 Diagrama Gantt — Vista Mensual</h3>
+  <p>El siguiente diagrama representa la distribución temporal de cada departamento. La longitud de cada barra es proporcional a la duración en días calendario.</p>
+
+  <div class="gantt-container" style="margin: 24px 0;">
+    <!-- Months: Feb(6d), Mar(31d), Apr(30d), May(31d), Jun(30d), Jul(31d), Aug(30d) = 189d total -->
+    <!-- Scale: 189 days -> 100% width. Each day = 0.529% -->
+    <div class="gantt-timeline" style="margin-left: 140px;">
+      <div class="month-label" style="width:3.2%;">Feb</div>
+      <div class="month-label" style="width:16.4%;">Marzo</div>
+      <div class="month-label" style="width:15.9%;">Abril</div>
+      <div class="month-label" style="width:16.4%;">Mayo</div>
+      <div class="month-label" style="width:15.9%;">Junio</div>
+      <div class="month-label" style="width:16.4%;">Julio</div>
+      <div class="month-label" style="width:15.9%;">Agosto</div>
+    </div>
+
+    <!-- Dept bars -->
+    <div style="position: relative;">
+      <!-- Incoming: day 0-11, 12 days = 6.3% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">Incoming</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-it" style="left:0%;width:6.3%;" title="Incoming: 23 Feb - 06 Mar (12 días)"></div>
+        </div>
+      </div>
+      <!-- Logística: day 12-23, 12 days -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">Logística</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-pr" style="left:6.3%;width:6.3%;"></div>
+        </div>
+      </div>
+      <!-- Sorting: day 24-40, 17 days = 9% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">Sorting</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-ei" style="left:12.7%;width:9%;"></div>
+        </div>
+      </div>
+      <!-- FFT Líneas: day 40-73, 34 days = 18% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">FFT en Líneas</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-pc" style="left:21.2%;width:18%;"></div>
+        </div>
+      </div>
+      <!-- FFT Paletizado: day 74-91, 18 days = 9.5% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">FFT Paletizado</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-ast" style="left:39.2%;width:9.5%;"></div>
+        </div>
+      </div>
+      <!-- HV: day 92-112, 21 days = 11.1% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">High Value</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-it" style="left:48.7%;width:11.1%;"></div>
+        </div>
+      </div>
+      <!-- Almacén: day 113-128, 16 days = 8.5% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">Almacén</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-pr" style="left:59.8%;width:8.5%;"></div>
+        </div>
+      </div>
+      <!-- Open Cell: day 129-165, 37 days = 19.6% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">Open Cell</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-ei" style="left:68.3%;width:19.6%;"></div>
+        </div>
+      </div>
+      <!-- Shipping: day 166-188, 23 days = 12.2% -->
+      <div class="gantt-row" style="padding-left:140px;">
+        <span style="position:absolute;left:0;font-size:13px;font-weight:500;width:135px;text-align:right;padding-right:8px;">Shipping</span>
+        <div style="width:100%;position:relative;height:26px;">
+          <div class="gantt-bar gantt-bar-pc" style="left:87.8%;width:12.2%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>4.3 Distribución Mensual de Entregables</h3>
+  <p>La carga de trabajo se distribuye de forma relativamente uniforme, con picos en <strong>marzo</strong> y <strong>julio</strong>:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mes</th>
+          <th>Documentos</th>
+          <th>% del Total</th>
+          <th>Distribución Visual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Febrero</strong></td><td>4</td><td>3.6%</td><td><div style="background:linear-gradient(90deg,#2471a3,#5dade2);height:16px;border-radius:4px;width:15%;"></div></td></tr>
+        <tr><td><strong>Marzo</strong></td><td>23</td><td>20.7%</td><td><div style="background:linear-gradient(90deg,#2471a3,#5dade2);height:16px;border-radius:4px;width:85%;"></div></td></tr>
+        <tr><td><strong>Abril</strong></td><td>19</td><td>17.1%</td><td><div style="background:linear-gradient(90deg,#2471a3,#5dade2);height:16px;border-radius:4px;width:70%;"></div></td></tr>
+        <tr><td><strong>Mayo</strong></td><td>14</td><td>12.6%</td><td><div style="background:linear-gradient(90deg,#2471a3,#5dade2);height:16px;border-radius:4px;width:52%;"></div></td></tr>
+        <tr><td><strong>Junio</strong></td><td>16</td><td>14.4%</td><td><div style="background:linear-gradient(90deg,#2471a3,#5dade2);height:16px;border-radius:4px;width:59%;"></div></td></tr>
+        <tr><td><strong>Julio</strong></td><td>19</td><td>17.1%</td><td><div style="background:linear-gradient(90deg,#2471a3,#5dade2);height:16px;border-radius:4px;width:70%;"></div></td></tr>
+        <tr><td><strong>Agosto</strong></td><td>16</td><td>14.4%</td><td><div style="background:linear-gradient(90deg,#2471a3,#5dade2);height:16px;border-radius:4px;width:59%;"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- DETALLE POR DEPARTAMENTO                                -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>5. Detalle de Entregables por Departamento</h2>
+  <p class="section-lead">Listado completo de los 111 documentos organizados por departamento, incluyendo código, tipo, y fechas programadas de inicio y fin.</p>
+
+  <!-- INCOMING -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.1 Incoming</h4>
+      <div class="dept-meta"><span>6 documentos</span><span>23 Feb — 06 Mar</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Descarga de Pallet / A granel TV's</td><td>IT-MTY-INC-DES-AGRA-001</td><td><span class="badge badge-it">IT</span></td><td>23/02</td><td>24/02</td></tr>
+          <tr><td>IT de Colocación de Etiquetas</td><td>IT-MTY-INC-ETI-001</td><td><span class="badge badge-it">IT</span></td><td>25/02</td><td>26/02</td></tr>
+          <tr><td>Plan de Reacción para Incoming</td><td>PR-MTY-INC-001</td><td><span class="badge badge-pr">PR</span></td><td>27/02</td><td>28/02</td></tr>
+          <tr><td>Estándar de Inspección de Recepción de Unidades</td><td>EI-MTY-INC-REC-001</td><td><span class="badge badge-ei">EI</span></td><td>01/03</td><td>02/03</td></tr>
+          <tr><td>Plan de Control de Incoming</td><td>PC-MTY-INC-001</td><td><span class="badge badge-pc">PC</span></td><td>03/03</td><td>06/03</td></tr>
+          <tr><td>Análisis de Riesgos de Incoming</td><td>AST-MTY-INC-DESC-001</td><td><span class="badge badge-ast">AST</span></td><td>23/02</td><td>26/02</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LOGÍSTICA -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.2 Logística</h4>
+      <div class="dept-meta"><span>5 documentos</span><span>07 Mar — 18 Mar</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Reporte de Cargas</td><td>IT-MTY-LOG-REP-001</td><td><span class="badge badge-it">IT</span></td><td>07/03</td><td>08/03</td></tr>
+          <tr><td>IT de Recepción de Unidades</td><td>IT-MTY-LOG-RU-001</td><td><span class="badge badge-it">IT</span></td><td>09/03</td><td>10/03</td></tr>
+          <tr><td>IT de Pedido de Tractos</td><td>IT-MTY-LOG-PT-001</td><td><span class="badge badge-it">IT</span></td><td>11/03</td><td>12/03</td></tr>
+          <tr><td>Plan de Reacción de Logística</td><td>PR-MTY-LOG-001</td><td><span class="badge badge-pr">PR</span></td><td>13/03</td><td>14/03</td></tr>
+          <tr><td>Plan de Control de Logística</td><td>PC-MTY-LOG-001</td><td><span class="badge badge-pc">PC</span></td><td>15/03</td><td>18/03</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SORTING -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.3 Sorting</h4>
+      <div class="dept-meta"><span>9 documentos</span><span>19 Mar — 04 Abr</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Clasificación de TV</td><td>IT-MTY-SOR-CLA-001</td><td><span class="badge badge-it">IT</span></td><td>19/03</td><td>20/03</td></tr>
+          <tr><td>IT de Creación de Pallet PNP</td><td>IT-MTY-SOR-PNP-001</td><td><span class="badge badge-it">IT</span></td><td>21/03</td><td>22/03</td></tr>
+          <tr><td>IT de Creación de Pallet Pankate</td><td>IT-MTY-SOR-PAN-001</td><td><span class="badge badge-it">IT</span></td><td>23/03</td><td>24/03</td></tr>
+          <tr><td>IT para Cliente SLG</td><td>IT-MTY-SOR-SLG-001</td><td><span class="badge badge-it">IT</span></td><td>25/03</td><td>26/03</td></tr>
+          <tr><td>Estándar de Inspección de Pallet Sorting</td><td>EI-MTY-SOR-PAL-001</td><td><span class="badge badge-ei">EI</span></td><td>27/03</td><td>27/03</td></tr>
+          <tr><td>Plan de Reacción para Clasificación de TV</td><td>PR-MTY-SOR-CLA-001</td><td><span class="badge badge-pr">PR</span></td><td>28/03</td><td>29/03</td></tr>
+          <tr><td>Plan de Reacción para Paletizado de Sorting</td><td>PR-MTY-SOR-PAL-001</td><td><span class="badge badge-pr">PR</span></td><td>30/03</td><td>30/03</td></tr>
+          <tr><td>Plan de Control de Sorting</td><td>PC-MTY-SOR-001</td><td><span class="badge badge-pc">PC</span></td><td>31/03</td><td>03/04</td></tr>
+          <tr><td>Análisis de Riesgos de Sorting</td><td>AST-MTY-SOR-001</td><td><span class="badge badge-ast">AST</span></td><td>27/03</td><td>30/03</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FFT EN LÍNEAS -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.4 FFT en Líneas</h4>
+      <div class="dept-meta"><span>20 documentos</span><span>04 Abr — 07 May</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Recepción de Pallet</td><td>IT-MTY-FFTL-REC-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>04/04</td><td>05/04</td></tr>
+          <tr><td>EI de Recepción de Pallet</td><td>EI-MTY-FFTL-REC-PAL-001</td><td><span class="badge badge-ei">EI</span></td><td>06/04</td><td>06/04</td></tr>
+          <tr><td>PR de Recepción de Pallet</td><td>PR-MTY-FFTL-REC-PAL-001</td><td><span class="badge badge-pr">PR</span></td><td>07/04</td><td>08/04</td></tr>
+          <tr><td>IT de Desempaque en Línea</td><td>IT-MTY-FFTL-DES-001</td><td><span class="badge badge-it">IT</span></td><td>09/04</td><td>10/04</td></tr>
+          <tr><td>PR de Desempaque</td><td>PR-MTY-FFTL-DES-001</td><td><span class="badge badge-pr">PR</span></td><td>11/04</td><td>11/04</td></tr>
+          <tr><td>IT de Prueba Eléctrica</td><td>IT-MTY-FFTL-PRU-ELE-001</td><td><span class="badge badge-it">IT</span></td><td>12/04</td><td>13/04</td></tr>
+          <tr><td>EI de Prueba Eléctrica</td><td>EI-MTY-FFTL-PRU-ELE-001</td><td><span class="badge badge-ei">EI</span></td><td>14/04</td><td>15/04</td></tr>
+          <tr><td>PR de Prueba Eléctrica</td><td>PR-MTY-FFTL-PRU-ELE-001</td><td><span class="badge badge-pr">PR</span></td><td>16/04</td><td>16/04</td></tr>
+          <tr><td>IT de Limpieza de TV</td><td>IT-MTY-FFTL-LIM-TV-001</td><td><span class="badge badge-it">IT</span></td><td>17/04</td><td>18/04</td></tr>
+          <tr><td>EI de Limpieza de TV</td><td>EI-MTY-FFTL-LIM-TV-001</td><td><span class="badge badge-ei">EI</span></td><td>19/04</td><td>20/04</td></tr>
+          <tr><td>PR de Limpieza de TV</td><td>PR-MTY-FFTL-LIM-TV-001</td><td><span class="badge badge-pr">PR</span></td><td>21/04</td><td>21/04</td></tr>
+          <tr><td>IT de Empaque</td><td>IT-MTY-FFTL-EMP-001</td><td><span class="badge badge-it">IT</span></td><td>22/04</td><td>23/04</td></tr>
+          <tr><td>EI de Empaque</td><td>EI-MTY-FFTL-EMP-001</td><td><span class="badge badge-ei">EI</span></td><td>24/04</td><td>25/04</td></tr>
+          <tr><td>PR de Empaque</td><td>PR-MTY-FFTL-EMP-001</td><td><span class="badge badge-pr">PR</span></td><td>26/04</td><td>26/04</td></tr>
+          <tr><td>IT de Clasificación FFT</td><td>IT-MTY-FFTL-CLA-FFT-001</td><td><span class="badge badge-it">IT</span></td><td>27/04</td><td>28/04</td></tr>
+          <tr><td>IT de Surtido de Accesorios</td><td>IT-MTY-FFTL-SUR-ACC-001</td><td><span class="badge badge-it">IT</span></td><td>29/04</td><td>30/04</td></tr>
+          <tr><td>EI de Accesorios</td><td>EI-MTY-FFTL-SUR-ACC-001</td><td><span class="badge badge-ei">EI</span></td><td>01/05</td><td>01/05</td></tr>
+          <tr><td>Plan de Control de FFT en Líneas</td><td>PC-MTY-FFTL-001</td><td><span class="badge badge-pc">PC</span></td><td>02/05</td><td>05/05</td></tr>
+          <tr><td>Análisis de Riesgo - Línea de FFT</td><td>AST-MTY-FFTL-001</td><td><span class="badge badge-ast">AST</span></td><td>06/05</td><td>06/05</td></tr>
+          <tr><td>PR de Accesorios</td><td>PR-MTY-FFTL-ACC-001</td><td><span class="badge badge-pr">PR</span></td><td>06/05</td><td>07/05</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FFT PALETIZADO -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.5 FFT Paletizado</h4>
+      <div class="dept-meta"><span>9 documentos</span><span>08 May — 25 May</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Limpieza de Cajas</td><td>IT-MTY-FFTP-LIM-CAJ-001</td><td><span class="badge badge-it">IT</span></td><td>08/05</td><td>09/05</td></tr>
+          <tr><td>EI de Limpieza de Cajas</td><td>EI-MTY-FFTP-LIM-CAJ-001</td><td><span class="badge badge-ei">EI</span></td><td>10/05</td><td>11/05</td></tr>
+          <tr><td>IT de Paletizado de TV</td><td>IT-MTY-FFTP-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>12/05</td><td>13/05</td></tr>
+          <tr><td>EI de Paletizado</td><td>EI-MTY-FFTP-PAL-001</td><td><span class="badge badge-ei">EI</span></td><td>14/05</td><td>15/05</td></tr>
+          <tr><td>Análisis de Riesgo - Paletizado</td><td>AST-MTY-FFTP-PAL-001</td><td><span class="badge badge-ast">AST</span></td><td>16/05</td><td>19/05</td></tr>
+          <tr><td>PR de Paletizado</td><td>PR-MTY-FFTP-PAL-001</td><td><span class="badge badge-pr">PR</span></td><td>16/05</td><td>17/05</td></tr>
+          <tr><td>IT Liberación de Calidad en Paletizado</td><td>IT-MTY-FFTP-LIB-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>18/05</td><td>19/05</td></tr>
+          <tr><td>IT Rechazo de Calidad en Paletizado</td><td>IT-MTY-FFTP-REC-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>20/05</td><td>21/05</td></tr>
+          <tr><td>Plan de Control de Paletizado</td><td>PC-MTY-FFTP-001</td><td><span class="badge badge-pc">PC</span></td><td>22/05</td><td>25/05</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- HV -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.6 High Value (HV)</h4>
+      <div class="dept-meta"><span>12 documentos</span><span>26 May — 15 Jun</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Recepción de Pallet</td><td>IT-MTY-HV-REC-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>26/05</td><td>27/05</td></tr>
+          <tr><td>IT de Prueba Eléctrica en HV</td><td>IT-MTY-HV-PRU-ELE-001</td><td><span class="badge badge-it">IT</span></td><td>28/05</td><td>29/05</td></tr>
+          <tr><td>IT de Limpieza en HV</td><td>IT-MTY-HV-LIM-001</td><td><span class="badge badge-it">IT</span></td><td>30/05</td><td>31/05</td></tr>
+          <tr><td>IT de Empaque en HV</td><td>IT-MTY-HV-EMP-001</td><td><span class="badge badge-it">IT</span></td><td>01/06</td><td>02/06</td></tr>
+          <tr><td>PR de Prueba Eléctrica en HV</td><td>PR-MTY-HV-PRU-ELE-001</td><td><span class="badge badge-pr">PR</span></td><td>03/06</td><td>03/06</td></tr>
+          <tr><td>PR de Limpieza en HV</td><td>PR-MTY-HV-LIM-001</td><td><span class="badge badge-pr">PR</span></td><td>04/06</td><td>04/06</td></tr>
+          <tr><td>PR de Empaque en HV</td><td>PR-MTY-HV-EMP-001</td><td><span class="badge badge-pr">PR</span></td><td>05/06</td><td>05/06</td></tr>
+          <tr><td>EI de Prueba Eléctrica en HV</td><td>EI-MTY-HV-PRU-ELE-001</td><td><span class="badge badge-ei">EI</span></td><td>06/06</td><td>07/06</td></tr>
+          <tr><td>EI de Limpieza en HV</td><td>EI-MTY-HV-LIM-001</td><td><span class="badge badge-ei">EI</span></td><td>08/06</td><td>09/06</td></tr>
+          <tr><td>EI de Empaque en HV</td><td>EI-MTY-HV-EMP-001</td><td><span class="badge badge-ei">EI</span></td><td>10/06</td><td>11/06</td></tr>
+          <tr><td>Análisis de Riesgo de HV</td><td>AST-MTY-HV-001</td><td><span class="badge badge-ast">AST</span></td><td>12/06</td><td>15/06</td></tr>
+          <tr><td>Plan de Control de HV</td><td>PC-MTY-HV-001</td><td><span class="badge badge-pc">PC</span></td><td>12/06</td><td>15/06</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ALMACÉN -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.7 Almacén</h4>
+      <div class="dept-meta"><span>9 documentos</span><span>16 Jun — 01 Jul</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Recepción de Pallet</td><td>IT-MTY-ALM-REC-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>16/06</td><td>17/06</td></tr>
+          <tr><td>IT de Acomodo de Pallet</td><td>IT-MTY-ALM-ACO-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>18/06</td><td>19/06</td></tr>
+          <tr><td>IT de Pickeo de Unidades</td><td>IT-MTY-ALM-PIK-001</td><td><span class="badge badge-it">IT</span></td><td>20/06</td><td>21/06</td></tr>
+          <tr><td>PR de Paletizado</td><td>PR-MTY-ALM-PAL-001</td><td><span class="badge badge-pr">PR</span></td><td>22/06</td><td>22/06</td></tr>
+          <tr><td>PR de Pickers</td><td>PR-MTY-ALM-PIK-001</td><td><span class="badge badge-pr">PR</span></td><td>23/06</td><td>23/06</td></tr>
+          <tr><td>EI de Picker</td><td>EI-MTY-ALM-PIK-001</td><td><span class="badge badge-ei">EI</span></td><td>24/06</td><td>25/06</td></tr>
+          <tr><td>IT de Paletizado de TV</td><td>IT-MTY-ALM-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>26/06</td><td>27/06</td></tr>
+          <tr><td>Análisis de Riesgo para Almacén</td><td>AST-MTY-ALM-001</td><td><span class="badge badge-ast">AST</span></td><td>28/06</td><td>01/07</td></tr>
+          <tr><td>Plan de Control de Almacén</td><td>PC-MTY-ALM-001</td><td><span class="badge badge-pc">PC</span></td><td>28/06</td><td>01/07</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- OPEN CELL -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.8 Open Cell</h4>
+      <div class="dept-meta"><span>27 documentos</span><span>02 Jul — 07 Ago</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT para Open Cell</td><td>IT-MTY-OC-OPCEL-001</td><td><span class="badge badge-it">IT</span></td><td>02/07</td><td>03/07</td></tr>
+          <tr><td>IT para DMT</td><td>IT-MTY-OC-DMT-001</td><td><span class="badge badge-it">IT</span></td><td>04/07</td><td>05/07</td></tr>
+          <tr><td>IT de Planeación e Investigación</td><td>IT-MTY-OC-PLA-INV-001</td><td><span class="badge badge-it">IT</span></td><td>06/07</td><td>07/07</td></tr>
+          <tr><td>IT para Inventario de Pantallas y Accesorios</td><td>IT-MTY-OC-INV-PAN-001</td><td><span class="badge badge-it">IT</span></td><td>08/07</td><td>09/07</td></tr>
+          <tr><td>IT para Inventario de KITS</td><td>IT-MTY-OC-INV-KITS-001</td><td><span class="badge badge-it">IT</span></td><td>10/07</td><td>11/07</td></tr>
+          <tr><td>IT para Recuperación de Placas</td><td>IT-MTY-OC-RPLA-001</td><td><span class="badge badge-it">IT</span></td><td>12/07</td><td>13/07</td></tr>
+          <tr><td>IT de Paletizado de TV</td><td>IT-MTY-OC-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>14/07</td><td>15/07</td></tr>
+          <tr><td>EI de Open Cell</td><td>EI-MTY-OC-OPCEL-001</td><td><span class="badge badge-ei">EI</span></td><td>16/07</td><td>16/07</td></tr>
+          <tr><td>EI de DMT</td><td>EI-MTY-OC-DMT-001</td><td><span class="badge badge-ei">EI</span></td><td>17/07</td><td>17/07</td></tr>
+          <tr><td>EI de Planeación e Investigación</td><td>EI-MTY-OC-PLA-INV-001</td><td><span class="badge badge-ei">EI</span></td><td>18/07</td><td>18/07</td></tr>
+          <tr><td>EI de Inventario de Pantallas y Accesorios</td><td>EI-MTY-OC-INV-PAL-001</td><td><span class="badge badge-ei">EI</span></td><td>19/07</td><td>19/07</td></tr>
+          <tr><td>EI de Inventario de KITS</td><td>EI-MTY-OC-INV-KITS-001</td><td><span class="badge badge-ei">EI</span></td><td>20/07</td><td>20/07</td></tr>
+          <tr><td>EI de Recuperación de Placas</td><td>EI-MTY-OC-RPLA-001</td><td><span class="badge badge-ei">EI</span></td><td>21/07</td><td>21/07</td></tr>
+          <tr><td>EI de Paletizado de TV</td><td>EI-MTY-OC-PAL-001</td><td><span class="badge badge-ei">EI</span></td><td>22/07</td><td>22/07</td></tr>
+          <tr><td>AST de Open Cell</td><td>AST-MTY-OC-OPCEL-001</td><td><span class="badge badge-ast">AST</span></td><td>23/07</td><td>26/07</td></tr>
+          <tr><td>AST de DMT</td><td>AST-MTY-OC-DMT-001</td><td><span class="badge badge-ast">AST</span></td><td>27/07</td><td>30/07</td></tr>
+          <tr><td>AST de Planeación e Investigación</td><td>AST-MTY-OC-PLA-INV-001</td><td><span class="badge badge-ast">AST</span></td><td>31/07</td><td>03/08</td></tr>
+          <tr><td>AST de Paletizado</td><td>AST-MTY-OC-PAL-001</td><td><span class="badge badge-ast">AST</span></td><td>31/07</td><td>03/08</td></tr>
+          <tr><td>AST de KIT y Placas</td><td>AST-MTY-OC-KIT-PLA-001</td><td><span class="badge badge-ast">AST</span></td><td>31/07</td><td>03/08</td></tr>
+          <tr><td>PR de Open Cell</td><td>PR-MTY-OC-OPCEL-001</td><td><span class="badge badge-pr">PR</span></td><td>23/07</td><td>24/07</td></tr>
+          <tr><td>PR de DMT</td><td>PR-MTY-OC-DMT-001</td><td><span class="badge badge-pr">PR</span></td><td>25/07</td><td>26/07</td></tr>
+          <tr><td>PR de Planeación e Investigación</td><td>PR-MTY-OC-PLA-INV-001</td><td><span class="badge badge-pr">PR</span></td><td>27/07</td><td>28/07</td></tr>
+          <tr><td>PR de Paletizado</td><td>PR-MTY-OC-PAL-001</td><td><span class="badge badge-pr">PR</span></td><td>29/07</td><td>30/07</td></tr>
+          <tr><td>PR de KIT y Placas</td><td>PR-MTY-OC-KIT-PLA-001</td><td><span class="badge badge-pr">PR</span></td><td>31/07</td><td>01/08</td></tr>
+          <tr><td>PR para Recuperación de Placas</td><td>PR-MTY-OC-REC-PLA-001</td><td><span class="badge badge-pr">PR</span></td><td>02/08</td><td>02/08</td></tr>
+          <tr><td>PR de Paletizado de TV</td><td>PR-MTY-OC-PAL-001</td><td><span class="badge badge-pr">PR</span></td><td>03/08</td><td>03/08</td></tr>
+          <tr><td>Plan de Control para Open Cell</td><td>PC-MTY-OC-001</td><td><span class="badge badge-pc">PC</span></td><td>04/08</td><td>07/08</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SHIPPING -->
+  <div class="dept-card">
+    <div class="dept-card-header">
+      <h4>5.9 Shipping</h4>
+      <div class="dept-meta"><span>14 documentos</span><span>08 Ago — 30 Ago</span></div>
+    </div>
+    <div class="dept-card-body">
+      <table>
+        <thead><tr><th>Documento</th><th>Código</th><th>Tipo</th><th>Inicio</th><th>Fin</th></tr></thead>
+        <tbody>
+          <tr><td>IT de Recepción de TV</td><td>IT-MTY-SHI-REC-TV-001</td><td><span class="badge badge-it">IT</span></td><td>08/08</td><td>09/08</td></tr>
+          <tr><td>IT de Recepción de Pallet</td><td>IT-MTY-SHI-REC-PAL-001</td><td><span class="badge badge-it">IT</span></td><td>10/08</td><td>11/08</td></tr>
+          <tr><td>IT de Envío a B2B</td><td>IT-MTY-SHI-EB2B-001</td><td><span class="badge badge-it">IT</span></td><td>12/08</td><td>13/08</td></tr>
+          <tr><td>IT de Envío a B2C</td><td>IT-MTY-SHI-EB2C-001</td><td><span class="badge badge-it">IT</span></td><td>14/08</td><td>15/08</td></tr>
+          <tr><td>EI de Paletizado</td><td>EI-MTY-SHI-PAL-001</td><td><span class="badge badge-ei">EI</span></td><td>16/08</td><td>16/08</td></tr>
+          <tr><td>EI de Empaque</td><td>EI-MTY-SHI-EMP-001</td><td><span class="badge badge-ei">EI</span></td><td>17/08</td><td>17/08</td></tr>
+          <tr><td>EI de Recepción de Unidades</td><td>EI-MTY-SHI-REC-UNI-001</td><td><span class="badge badge-ei">EI</span></td><td>18/08</td><td>18/08</td></tr>
+          <tr><td>EI de Envío a B2B</td><td>EI-MTY-SHI-EB2B-001</td><td><span class="badge badge-ei">EI</span></td><td>19/08</td><td>19/08</td></tr>
+          <tr><td>EI de Envío a B2C</td><td>EI-MTY-SHI-EB2C-001</td><td><span class="badge badge-ei">EI</span></td><td>20/08</td><td>20/08</td></tr>
+          <tr><td>Análisis de Riesgo de Shipping</td><td>AST-MTY-SHI-001</td><td><span class="badge badge-ast">AST</span></td><td>21/08</td><td>24/08</td></tr>
+          <tr><td>PR de Recepción de Pallet</td><td>PR-MTY-SHI-REC-PAL-001</td><td><span class="badge badge-pr">PR</span></td><td>21/08</td><td>22/08</td></tr>
+          <tr><td>PR de Envío de B2B</td><td>PR-MTY-SHI-EB2B-001</td><td><span class="badge badge-pr">PR</span></td><td>23/08</td><td>24/08</td></tr>
+          <tr><td>PR de Envío de B2C</td><td>PR-MTY-SHI-EB2C-001</td><td><span class="badge badge-pr">PR</span></td><td>25/08</td><td>26/08</td></tr>
+          <tr><td>Plan de Control de Shipping</td><td>PC-MTY-SHI-001</td><td><span class="badge badge-pc">PC</span></td><td>27/08</td><td>30/08</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- ANÁLISIS DE RECURSOS Y ESCENARIOS                       -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>6. Análisis de Recursos y Escenarios de Aceleración</h2>
+  <p class="section-lead">Evaluación del impacto de incorporar recursos adicionales en los plazos de entrega del proyecto.</p>
+
+  <h3>6.1 Situación Actual: Recurso Único</h3>
+  <p>En el escenario actual, la totalidad de los 111 documentos recae sobre <strong>un solo responsable</strong>. Esto implica:</p>
+  <ul style="margin: 16px 0 24px 24px;">
+    <li><strong>Carga de trabajo sostenida:</strong> Producción continua de documentación durante 189 días consecutivos, con un promedio de <strong>0.59 documentos por día</strong> (~4 documentos por semana).</li>
+    <li><strong>Riesgo de persona clave (<em>key person risk</em>):</strong> Cualquier ausencia (vacaciones, enfermedad, capacitación) impacta directamente el cronograma completo.</li>
+    <li><strong>Sin capacidad de revisión cruzada:</strong> Al no existir un segundo recurso, la revisión entre pares (<em>peer review</em>) requerida por la norma queda limitada.</li>
+    <li><strong>Fatiga y saturación:</strong> 7 meses de dedicación exclusiva pueden derivar en una reducción de la calidad en las etapas finales del proyecto.</li>
+  </ul>
+
+  <div class="callout">
+    <h4>Riesgo Identificado</h4>
+    <p>La dependencia en un recurso único representa un <strong>punto único de falla</strong> para el proyecto. Cualquier interrupción no planificada genera un efecto cascada sobre los 9 departamentos restantes, sin posibilidad de redistribución de carga. Se recomienda encarecidamente evaluar la incorporación de al menos un recurso adicional.</p>
+  </div>
+
+  <h3>6.2 Escenarios Comparativos</h3>
+  <p>A continuación se presentan tres escenarios que ilustran el impacto de la incorporación de personal adicional en los plazos del proyecto. Los cálculos asumen una distribución equitativa de la carga documental entre los recursos asignados:</p>
+
+  <div class="scenario-grid">
+    <div class="scenario-card">
+      <div class="sc-icon">&#128100;</div>
+      <div class="sc-title">Escenario A — Actual</div>
+      <div class="sc-time">~7 meses</div>
+      <div class="sc-detail">
+        <strong>1 recurso</strong><br>
+        189 días calendario<br>
+        27 semanas<br>
+        Feb 2026 — Ago 2026<br><br>
+        Riesgo: <strong style="color:#c0392b;">Alto</strong>
+      </div>
+    </div>
+    <div class="scenario-card recommended">
+      <div class="sc-icon">&#128101;</div>
+      <div class="sc-title">Escenario B — Recomendado</div>
+      <div class="sc-time">~3.5 meses</div>
+      <div class="sc-detail">
+        <strong>2 recursos</strong><br>
+        ~95 días calendario<br>
+        14 semanas<br>
+        Feb 2026 — May 2026<br><br>
+        Riesgo: <strong style="color:#b7950b;">Medio</strong>
+      </div>
+      <div class="sc-badge">Recomendado</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">&#128101;&#128100;</div>
+      <div class="sc-title">Escenario C — Acelerado</div>
+      <div class="sc-time">~2.3 meses</div>
+      <div class="sc-detail">
+        <strong>3 recursos</strong><br>
+        ~63 días calendario<br>
+        9 semanas<br>
+        Feb 2026 — Abr 2026<br><br>
+        Riesgo: <strong style="color:#1e8449;">Bajo</strong>
+      </div>
+    </div>
+  </div>
+
+  <h3>6.3 Beneficios de la Incorporación de Recursos</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th>1 Recurso</th>
+          <th>2 Recursos</th>
+          <th>3 Recursos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Duración estimada</strong></td>
+          <td>189 días</td>
+          <td>~95 días</td>
+          <td>~63 días</td>
+        </tr>
+        <tr>
+          <td><strong>Fecha estimada de cierre</strong></td>
+          <td>30 Ago 2026</td>
+          <td>~28 May 2026</td>
+          <td>~26 Abr 2026</td>
+        </tr>
+        <tr>
+          <td><strong>Docs por persona/semana</strong></td>
+          <td>~4.1</td>
+          <td>~4.1</td>
+          <td>~4.1</td>
+        </tr>
+        <tr>
+          <td><strong>Revisión cruzada</strong></td>
+          <td style="color:#c0392b;">No disponible</td>
+          <td style="color:#1e8449;">Posible</td>
+          <td style="color:#1e8449;">Integrada</td>
+        </tr>
+        <tr>
+          <td><strong>Cobertura ante ausencias</strong></td>
+          <td style="color:#c0392b;">Sin respaldo</td>
+          <td style="color:#b7950b;">Parcial</td>
+          <td style="color:#1e8449;">Completa</td>
+        </tr>
+        <tr>
+          <td><strong>Nivel de riesgo</strong></td>
+          <td><span class="badge badge-ast">ALTO</span></td>
+          <td><span class="badge badge-pr">MEDIO</span></td>
+          <td><span class="badge badge-ei">BAJO</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Con <strong>2 recursos</strong>, cada persona puede enfocarse en departamentos alternos, permitiendo la ejecución en paralelo de bloques completos. Por ejemplo, mientras un recurso documenta <em>FFT en Líneas</em>, el segundo puede avanzar simultáneamente con <em>FFT Paletizado</em>. Adicionalmente, se habilita la posibilidad de <strong>revisión cruzada</strong> entre pares, un requisito implícito de la norma ISO 9001 para asegurar la calidad de la información documentada.</p>
+
+  <p>Con <strong>3 recursos</strong>, el proyecto puede completarse en aproximadamente <strong>9 semanas</strong>, distribuyendo 3 departamentos por persona (3 bloques de ~37 documentos). Este escenario reduce el riesgo prácticamente a cero, permite dedicar tiempo a la validación en campo de cada documento, y libera al responsable principal para actividades de coordinación y auditoría interna.</p>
+
+  <div class="callout callout-success">
+    <h4>Recomendación</h4>
+    <p>Se sugiere considerar el <strong>Escenario B (2 recursos)</strong> como la alternativa óptima en relación costo-beneficio. La reducción del plazo en un 50% justifica la inversión adicional, especialmente considerando que un Sistema de Gestión de Calidad implementado antes permite <strong>iniciar auditorías internas más temprano</strong> y alcanzar la certificación ISO 9001 dentro del mismo año fiscal.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- METODOLOGÍA                                             -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>7. Metodología de Trabajo</h2>
+  <p class="section-lead">Descripción del proceso de elaboración, revisión y aprobación de cada documento.</p>
+
+  <h3>7.1 Ciclo de Vida Documental</h3>
+  <p>Cada documento del SGC seguirá un ciclo de vida estructurado en las siguientes etapas:</p>
+
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin:24px 0 32px;">
+    <div style="text-align:center; padding:20px 12px; border:1px solid var(--border); border-radius:12px;">
+      <div style="font-size:24px; font-weight:700; color:var(--accent);">01</div>
+      <div style="font-size:13px; font-weight:600; margin:8px 0 4px;">Levantamiento</div>
+      <div style="font-size:12px; color:var(--text-light);">Observación directa del proceso en piso, entrevistas con operadores y supervisores.</div>
+    </div>
+    <div style="text-align:center; padding:20px 12px; border:1px solid var(--border); border-radius:12px;">
+      <div style="font-size:24px; font-weight:700; color:var(--accent);">02</div>
+      <div style="font-size:13px; font-weight:600; margin:8px 0 4px;">Redacción</div>
+      <div style="font-size:12px; color:var(--text-light);">Elaboración del documento bajo los formatos y plantillas del SGC de la organización.</div>
+    </div>
+    <div style="text-align:center; padding:20px 12px; border:1px solid var(--border); border-radius:12px;">
+      <div style="font-size:24px; font-weight:700; color:var(--accent);">03</div>
+      <div style="font-size:13px; font-weight:600; margin:8px 0 4px;">Revisión</div>
+      <div style="font-size:12px; color:var(--text-light);">Validación técnica con el responsable del área y ajustes según retroalimentación.</div>
+    </div>
+    <div style="text-align:center; padding:20px 12px; border:1px solid var(--border); border-radius:12px;">
+      <div style="font-size:24px; font-weight:700; color:var(--accent);">04</div>
+      <div style="font-size:13px; font-weight:600; margin:8px 0 4px;">Aprobación</div>
+      <div style="font-size:12px; color:var(--text-light);">Firma de aprobación, codificación final e integración al sistema documental.</div>
+    </div>
+  </div>
+
+  <h3>7.2 Criterios de Priorización</h3>
+  <p>El orden de ejecución ha sido definido siguiendo el <strong>flujo natural del proceso productivo</strong> (<em>Incoming → Logística → Sorting → FFT → Paletizado → HV → Almacén → Open Cell → Shipping</em>), lo que permite:</p>
+  <ul style="margin: 12px 0 24px 24px;">
+    <li>Aprovechar el contexto adquirido en procesos upstream al documentar los procesos downstream.</li>
+    <li>Identificar tempranamente interfaces y dependencias entre departamentos.</li>
+    <li>Liberar documentación operativa de manera progresiva para uso del personal en piso.</li>
+  </ul>
+
+  <h3>7.3 Convención de Codificación</h3>
+  <p>Todos los documentos siguen la estructura de código: <code style="background:var(--surface);padding:2px 8px;border-radius:4px;font-size:13px;">[TIPO]-MTY-[DEPTO]-[PROCESO]-[SECUENCIAL]</code></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Prefijo</th><th>Tipo de Documento</th><th>Duración Base</th></tr></thead>
+      <tbody>
+        <tr><td><code>IT</code></td><td>Instrucción de Trabajo</td><td>2 días</td></tr>
+        <tr><td><code>PR</code></td><td>Plan de Reacción</td><td>2 días</td></tr>
+        <tr><td><code>EI</code></td><td>Estándar de Inspección</td><td>2 días</td></tr>
+        <tr><td><code>PC</code></td><td>Plan de Control</td><td>4 días</td></tr>
+        <tr><td><code>AST</code></td><td>Análisis de Riesgos</td><td>4 días</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- RIESGOS Y MITIGACIÓN                                    -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>8. Riesgos del Proyecto y Estrategias de Mitigación</h2>
+  <p class="section-lead">Identificación de los principales riesgos que podrían afectar el cumplimiento del plan y sus respectivas acciones preventivas.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Riesgo</th>
+          <th>Impacto</th>
+          <th>Probabilidad</th>
+          <th>Mitigación Propuesta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>R-01</td>
+          <td><strong>Ausencia del recurso clave</strong><br><span style="font-size:12px;color:var(--text-light);">Enfermedad, vacaciones o rotación del responsable asignado.</span></td>
+          <td><span class="badge badge-ast">ALTO</span></td>
+          <td><span class="badge badge-pr">MEDIO</span></td>
+          <td>Incorporar un segundo recurso capacitado. Mantener documentación del avance actualizada para facilitar la transferencia de conocimiento.</td>
+        </tr>
+        <tr>
+          <td>R-02</td>
+          <td><strong>Cambios en los procesos operativos</strong><br><span style="font-size:12px;color:var(--text-light);">Modificaciones en líneas de producción durante la documentación.</span></td>
+          <td><span class="badge badge-pr">MEDIO</span></td>
+          <td><span class="badge badge-pr">MEDIO</span></td>
+          <td>Establecer un proceso de control de cambios. Documentar primero los procesos más estables.</td>
+        </tr>
+        <tr>
+          <td>R-03</td>
+          <td><strong>Retrasos en validación por áreas</strong><br><span style="font-size:12px;color:var(--text-light);">Supervisores no disponibles para revisión y aprobación.</span></td>
+          <td><span class="badge badge-pr">MEDIO</span></td>
+          <td><span class="badge badge-ast">ALTO</span></td>
+          <td>Definir SLAs de revisión (máx. 48 hrs). Escalar a gerencia en caso de incumplimiento.</td>
+        </tr>
+        <tr>
+          <td>R-04</td>
+          <td><strong>Fatiga del recurso asignado</strong><br><span style="font-size:12px;color:var(--text-light);">Disminución en la calidad de entregables en fases avanzadas.</span></td>
+          <td><span class="badge badge-pr">MEDIO</span></td>
+          <td><span class="badge badge-ast">ALTO</span></td>
+          <td>Incorporar apoyo adicional. Programar revisiones de calidad mensuales. Alternar complejidad de documentos.</td>
+        </tr>
+        <tr>
+          <td>R-05</td>
+          <td><strong>Alcance documental insuficiente</strong><br><span style="font-size:12px;color:var(--text-light);">Identificación de documentos adicionales requeridos durante la ejecución.</span></td>
+          <td><span class="badge badge-ei">BAJO</span></td>
+          <td><span class="badge badge-pr">MEDIO</span></td>
+          <td>Mantener un buffer de 2 semanas al final del cronograma. Realizar revisiones de alcance mensuales.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CONCLUSIONES                                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+  <h2>9. Conclusiones y Solicitud a Gerencia</h2>
+  <p class="section-lead">Resumen de hallazgos clave y solicitud formal de decisión sobre los recursos del proyecto.</p>
+
+  <p>El plan de trabajo presentado demuestra que la implementación documental del SGC bajo ISO 9001:2015 es un proyecto <strong>ambicioso pero factible</strong>. Los 111 documentos requeridos cubren la totalidad de la cadena de valor de la planta Monterrey, desde <em>Incoming</em> hasta <em>Shipping</em>, asegurando que cada proceso crítico cuente con instrucciones de trabajo estandarizadas, estándares de inspección definidos, planes de reacción ante desviaciones, planes de control integrales y evaluaciones de riesgo documentadas.</p>
+
+  <h3>Hallazgos Clave</h3>
+  <ul style="margin: 12px 0 24px 24px; line-height: 2;">
+    <li>El proyecto requiere <strong>189 días calendario</strong> con un recurso único, lo que implica un horizonte de <strong>7 meses</strong> de dedicación continua.</li>
+    <li>Los departamentos de <strong>Open Cell (27 docs)</strong> y <strong>FFT en Líneas (20 docs)</strong> representan el <strong>42% del total</strong> y constituyen la ruta crítica del proyecto.</li>
+    <li>La dependencia en un solo recurso genera un riesgo calificado como <strong>Alto</strong> en las matrices de evaluación.</li>
+    <li>Con la incorporación de <strong>un segundo recurso</strong>, el proyecto podría completarse en aproximadamente <strong>3.5 meses</strong>, habilitando la posibilidad de iniciar auditorías internas antes de finalizar el año fiscal 2026.</li>
+  </ul>
+
+  <h3>Solicitud Formal</h3>
+  <div class="callout callout-info">
+    <h4>Decisión Requerida</h4>
+    <p>Se solicita a la Gerencia evaluar y aprobar una de las siguientes opciones:</p>
+    <p><strong>Opción A:</strong> Mantener el plan actual con 1 recurso (cierre estimado: 30 agosto 2026). Aceptar el nivel de riesgo asociado.</p>
+    <p><strong>Opción B (Recomendada):</strong> Asignar 1 recurso adicional capacitado en documentación de SGC. Reducción del plazo al 50%. Cierre estimado: mayo 2026.</p>
+    <p><strong>Opción C:</strong> Asignar 2 recursos adicionales. Cierre estimado: abril 2026. Máxima reducción de riesgo y tiempo.</p>
+  </div>
+
+  <div style="margin-top:60px; padding-top:40px; border-top:1px solid var(--border);">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:60px;">
+      <div>
+        <p style="font-size:13px; color:var(--text-light); margin-bottom:40px;">Elaborado por:</p>
+        <div style="border-top:1px solid var(--text); width:240px; padding-top:8px;">
+          <strong>Leonel Omar Hernandez</strong><br>
+          <span style="font-size:13px; color:var(--text-light);">Responsable de Documentación SGC</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:13px; color:var(--text-light); margin-bottom:40px;">Aprobado por:</p>
+        <div style="border-top:1px solid var(--text); width:240px; padding-top:8px;">
+          <strong>_________________________</strong><br>
+          <span style="font-size:13px; color:var(--text-light);">Gerencia General</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p><strong>Mi Technologies Inc</strong> — Planta Monterrey</p>
+  <p>Documentación ISO 9001:2015 — Plan de Trabajo REV.01 — Febrero 2026</p>
+  <p style="margin-top:8px; font-size:11px;">Este documento es confidencial y de uso exclusivo de Mi Technologies Inc. Su reproducción total o parcial está restringida sin autorización escrita.</p>
+</div>
+
+</body>
+</html>
